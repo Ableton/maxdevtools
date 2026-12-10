@@ -1,3 +1,5 @@
 .DS_Store
 /.vs
 __pycache__
+# macOS custom folder icon files (named "Icon\r")
+Icon[]
