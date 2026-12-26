@@ -3,6 +3,7 @@
 import sys
 import gzip
 import argparse
+from print_unicode import print_unicode_string
 
 
 def parse(path: str) -> str:
@@ -10,11 +11,11 @@ def parse(path: str) -> str:
     if is_gzipped(path):
         with gzip.open(path, "rb") as file_obj:
             data = file_obj.read()
-            return data.decode("ascii")
+            return data.decode("utf-8")
     else:
         with open(path, "rb") as file_obj:
             data = file_obj.read()
-            return data.decode("ascii")
+            return data.decode("utf-8")
 
 
 def is_gzipped(path: str) -> bool:
@@ -33,7 +34,7 @@ def main():
 
     try:
         result = parse(args.file)
-        print(result)
+        print_unicode_string(result)
     except RuntimeError:
         sys.exit(2)
 
